@@ -2,6 +2,10 @@
 
 LacakNet sebelumnya bernama **NetToggle** (v1.0.0 sampai v1.1.1).
 
+## v1.2.1
+
+- Riwayat pencarian di bawah kolom scan kini bisa dihapus per entri lewat tombol ×
+
 ## v1.2.0
 
 - Nama baru: **LacakNet** (sebelumnya NetToggle), dengan logo baru: kaca pembesar dengan garis ping

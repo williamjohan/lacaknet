@@ -300,11 +300,22 @@ function renderRecent() {
   const list = recent().filter((h) => !pinned.has(h));
   $("scan-hint").hidden = list.length > 0 || pinned.size > 0;
   for (const h of list) {
+    const chip = document.createElement("span");
+    chip.className = "chip recent-chip";
     const b = document.createElement("button");
-    b.className = "chip";
+    b.type = "button";
+    b.className = "chip-main";
     b.textContent = h;
     b.addEventListener("click", () => { $("target").value = h; scan(); });
-    box.appendChild(b);
+    const x = document.createElement("button");
+    x.type = "button";
+    x.className = "chip-x";
+    x.title = t("recent.del");
+    x.setAttribute("aria-label", `${t("recent.del")} ${h}`);
+    x.innerHTML = '<svg><use href="#i-close" /></svg>';
+    x.addEventListener("click", () => removeRecent(h));
+    chip.append(b, x);
+    box.appendChild(chip);
   }
 }
 
@@ -685,6 +696,13 @@ function installUpdate() {
 function recent() {
   try { return JSON.parse(localStorage.getItem("recent")) || []; }
   catch { return []; }
+}
+function removeRecent(host) {
+  localStorage.setItem("recent", JSON.stringify(recent().filter((h) => h !== host)));
+  if ($("target").value.trim() === host) $("target").value = "";
+  renderRecent();
+  // Keep keyboard users in the list: focus the next remaining chip, or the scan box.
+  ($("recent").querySelector(".chip-x") || $("target")).focus();
 }
 function pushRecent(host) {
   const list = [host, ...recent().filter((h) => h !== host)].slice(0, 6);
