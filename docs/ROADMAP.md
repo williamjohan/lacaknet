@@ -1,5 +1,7 @@
 # Roadmap
 
+> Catatan apa yang sudah dikerjakan per versi. Ide berikutnya, lengkap dengan label kesulitan dan dampak: `docs/IDEAS.md`.
+
 ## v1.0.0 — Rust rewrite (2026-12-03)
 
 - [x] Migrasi prototipe PowerShell ke Rust + Tauri 2
