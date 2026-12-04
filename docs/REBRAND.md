@@ -80,13 +80,13 @@ Aturan bahasa tetap berlaku: jangan menyebut "tembus blokir". Bingkainya *cari t
 - [x] Hook pre-commit penolak secret (sudah ada di repo web) dipasang juga di `lacaknet`
 - [x] `CHANGELOG.md` dipindah dari repo rilis ke `lacaknet`; riwayat v1.0–v1.1.1 tetap dicatat dengan keterangan "sebelumnya NetToggle"
 - [x] `release.ps1` / `publish.ps1` / updater `endpoints`: repo `williamjohan/lacaknet` (rilis di repo yang sama)
-- [ ] Ikuti `docs/RELEASE.md`: build → draft → uji → owner bilang "publish"
+- [x] Ikuti `docs/RELEASE.md`: build → draft → uji → owner bilang "publish"
 - [ ] PC owner: **uninstall NetToggle dulu** (uninstaller memulihkan DNS lewat `--restore-dns`), lalu pasang LacakNet.
       Hapus sisa `%LOCALAPPDATA%\NetToggle`, `HKCU\SOFTWARE\NetToggle`, dan `%USERPROFILE%\.tauri\nettoggle.key` (setelah kunci dipindah)
 - [ ] Setelah LacakNet v1.2.0 terpasang dan pengecekan update-nya terverifikasi: hapus repo lama `net-toggle` dan `net-toggle-releases`
       (owner, di GitHub). Menghapus repo tidak bisa dibatalkan, jadi lakukan paling akhir
 
-### Fase 4 · Website (2026-12-04: dikerjakan di branch `rebrand`, preview Vercel; merge ke `main` SETELAH v1.2.0 dipublikasikan, supaya tombol Download tidak kosong) (repo `nettoggle-web`, 16 file / 85 baris)
+### Fase 4 · Website (live 2026-12-04, setelah v1.2.0 dipublikasikan; sisa: hapus domain lama + Google Sheet, owner) (repo `nettoggle-web`, 16 file / 85 baris)
 - [x] Rename repo GitHub: `gh repo rename lacaknet-web -R williamjohan/nettoggle-web`, lalu `git remote set-url origin` di folder lokal
 - [~] Vercel (owner, di GUI):
       - Settings → General: ganti nama proyek → `lacaknet-web`
@@ -100,7 +100,7 @@ Aturan bahasa tetap berlaku: jangan menyebut "tembus blokir". Bingkainya *cari t
 - [x] `src/app/icon.png`, `public/icon.png` dari logo baru; `public/screens/` diambil ulang dari aplikasi yang sudah di-rebrand (setelah Fase 2)
 - [x] `public/feed.json`, `next.config.ts` (komentar), `globals.css` (komentar), `README.md`, `package.json`
 - [ ] Google Apps Script / Google Sheet masukan: ganti nama sheet/proyek kalau ada label "NetToggle" (owner, di Google)
-- [~] Deploy lalu cek: halaman id/en, `/download`, `/feedback`, halaman berbagi `/s/...`, gambar OG, form masukan dari aplikasi
+- [x] Deploy lalu cek: halaman id/en, `/download`, `/feedback`, halaman berbagi `/s/...`, gambar OG, form masukan dari aplikasi
 
 ### Fase 5 · Video (repo `nettoggle-video` → `lacaknet-video`, 9 file / 19 baris)
 - [ ] `src/app.css`: salin ulang dari `ui/style.css` yang baru
