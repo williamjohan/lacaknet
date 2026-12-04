@@ -1,6 +1,6 @@
 [package]
 name = "lacaknet"
-version = "1.2.0"
+version = "1.2.1"
 description = "LacakNet - find out why a site won't connect, fix it in one click"
 authors = ["willjon"]
 license = "GPL-3.0-only"

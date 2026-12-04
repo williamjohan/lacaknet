@@ -5,6 +5,8 @@ LacakNet sebelumnya bernama **NetToggle** (v1.0.0 sampai v1.1.1).
 ## v1.2.1
 
 - Riwayat pencarian di bawah kolom scan kini bisa dihapus per entri lewat tombol ×
+- Halaman **Yang baru**: daftar perubahan tiap versi, terbuka sekali setelah update dan kapan saja lewat nomor versi di pojok kiri bawah
+- Sheet bantuan dan dukungan kini terbuka dari atas (sebelumnya langsung ter-scroll ke bawah)
 
 ## v1.2.0
 

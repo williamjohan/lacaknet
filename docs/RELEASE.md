@@ -28,6 +28,11 @@ Di `CHANGELOG.md` (repo ini; kode dan rilis ada di satu repo `williamjohan/lacak
 - Perubahan 2
 ```
 
+Lalu isi **"Yang baru"** (tampil di aplikasi dan di web, sengaja tanpa link ke GitHub):
+
+- Aplikasi: tambahkan blok versi baru di paling atas `ui/whatsnew.js` (ikon + warna + teks id/en). Versinya harus sama dengan versi rilis, kalau tidak, sheet tidak terbuka otomatis setelah update.
+- Web: blok yang sama di `news.versions` pada `lacaknet-web/src/app/[lang]/dictionaries/id.ts` dan `en.ts`. Deploy web **setelah** rilis dipublikasikan, supaya badge "Baru di vX" tidak mendahului unduhannya.
+
 Commit & push.
 
 ### 2. Build installer bertanda tangan

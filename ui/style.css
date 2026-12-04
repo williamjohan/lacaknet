@@ -457,6 +457,26 @@ input:focus-visible { outline: none; }
 .foot-link svg { width: 13px; height: 13px; }
 .foot-link:hover { color: var(--text); background: var(--glass); }
 
+/* version button + "Yang baru" sheet */
+.foot-ver {
+  display: inline-flex; align-items: center; gap: 5px; padding: 6px 9px 6px 7px; margin-left: -7px; border-radius: 999px;
+  color: var(--muted); position: relative; transition-property: color, background-color; transition-duration: .15s;
+}
+.foot-ver svg { width: 13px; height: 13px; color: var(--violet-text); }
+.foot-ver:hover { color: var(--text); background: var(--glass); }
+.news-dot {
+  position: absolute; top: 4px; left: 16px; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--pink); box-shadow: 0 0 0 2px var(--bg-2);
+}
+.news-ver { display: flex; align-items: center; gap: 8px; margin-top: 16px; font: 700 12px var(--mono); color: var(--hi); letter-spacing: .02em; }
+.news-ver:first-child { margin-top: 6px; }
+.news-latest {
+  font: 600 9.5px var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--cyan);
+  padding: 2px 7px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--cyan) 40%, transparent);
+}
+#news .primary.wide { margin-top: 16px; }
+#news .ghost.wide { margin-top: 8px; }
+
 /* sneak peek items */
 .peek-item { margin-top: 10px; padding: 12px; border-radius: 14px; border: 1px solid var(--line); }
 .peek-item b { display: block; font: 600 13px var(--display); }

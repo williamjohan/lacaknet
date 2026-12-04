@@ -42,6 +42,7 @@ function setLang(next) {
   renderHelp();
   renderVpnNote();
   renderFeed();
+  renderNews();
   trayKey = ""; // tray labels are rebuilt by set_lang; resend so the provider name stays
   render();
 }
@@ -106,7 +107,7 @@ function createMock() {
     async invoke(cmd, args) {
       await wait(cmd === "diagnose" ? 900 : 200);
       switch (cmd) {
-        case "app_info": return { version: "1.2.0", author: "willjon", providers };
+        case "app_info": return { version: "1.2.1", author: "willjon", providers };
         case "get_state": return structuredClone(st);
         case "set_dns": st.dns.mode = args.mode; st.dns.pending = []; st.dns.encrypted = args.mode !== "auto"; return structuredClone(st);
         case "diagnostics": return "LacakNet 1.0.0\nWindows build 26100\n\n--- recent errors ---\n(none)\n";
@@ -138,7 +139,7 @@ function createMock() {
 }
 
 // ---------- state ----------
-let info = { version: "1.2.0", author: "willjon", providers: [] };
+let info = { version: "1.2.1", author: "willjon", providers: [] };
 let state = null;
 let lastResult = null;
 let exit = null; // { ip, country, warp }: where sites see us, checked while WARP/VPN is on
@@ -806,6 +807,54 @@ function renderFeed() {
   }
 }
 
+// ---------- "Yang baru" (what's new, bundled in whatsnew.js) ----------
+const NEWS = Array.isArray(window.LN_WHATSNEW) ? window.LN_WHATSNEW : [];
+function renderNews() {
+  const list = $("news-items");
+  list.replaceChildren();
+  NEWS.forEach((rel, i) => {
+    const head = document.createElement("div");
+    head.className = "news-ver";
+    head.textContent = `v${rel.v}`;
+    if (i === 0) {
+      const badge = document.createElement("span");
+      badge.className = "news-latest";
+      badge.textContent = t("news.latest");
+      head.append(badge);
+    }
+    list.append(head);
+    for (const it of rel.items) {
+      const item = document.createElement("div");
+      item.className = "help-item";
+      const tile = document.createElement("div");
+      tile.className = `tile ${it.color || "cyan"}`;
+      tile.innerHTML = `<svg><use href="#i-${it.icon}" /></svg>`; // icon ids from the bundled whatsnew.js
+      const body = document.createElement("div");
+      const b = document.createElement("b");
+      b.textContent = it.t[lang] || it.t.id;
+      const p = document.createElement("p");
+      p.textContent = it.d[lang] || it.d.id;
+      body.append(b, p);
+      item.append(tile, body);
+      list.append(item);
+    }
+  });
+}
+function openNews(from) {
+  localStorage.setItem("seenVersion", info.version);
+  $("news-dot").hidden = true;
+  openSheet("news", from || $("btn-news"));
+}
+// After an update, show what's new once (with a dot on the version button until opened).
+// A fresh install only records the version: nothing to announce yet.
+function setupNews() {
+  const seen = localStorage.getItem("seenVersion");
+  if (!seen) { localStorage.setItem("seenVersion", info.version); return; }
+  if (seen === info.version || NEWS[0]?.v !== info.version) return;
+  $("news-dot").hidden = false;
+  setTimeout(() => { if (!document.querySelector(".modal:not([hidden])")) openNews(); }, 1200);
+}
+
 // ---------- feedback & crash reports ----------
 async function diagnosticsText() {
   const base = await backend.invoke("diagnostics").catch(() => `LacakNet ${info.version}\n`);
@@ -889,7 +938,8 @@ function openSheet(id, from) {
   sheetFrom = from || document.activeElement;
   $(id).hidden = false;
   $(id).querySelector(".sheet").scrollTop = 0;
-  $(id).querySelector('[id$="-close"]')?.focus();
+  // Focus the close button without scrolling the sheet to it, so it opens at the top.
+  $(id).querySelector('[id$="-close"]')?.focus({ preventScroll: true });
 }
 function closeSheet(id) {
   $(id).hidden = true;
@@ -1042,7 +1092,7 @@ function fix() {
 
 function openModal() {
   $("modal").hidden = false;
-  $("btn-modal-close").focus();
+  $("btn-modal-close").focus({ preventScroll: true });
 }
 function closeModal() {
   $("modal").hidden = true;
@@ -1098,7 +1148,7 @@ function openHelp(e) {
   renderHelp();
   $("help").hidden = false;
   $("help").querySelector(".sheet").scrollTop = 0;
-  $("btn-help-close").focus();
+  $("btn-help-close").focus({ preventScroll: true });
 }
 function closeHelp() {
   $("help").hidden = true;
@@ -1121,6 +1171,9 @@ $("tgl-warp").addEventListener("change", (e) => {
 $("btn-pending").addEventListener("click", () => run(() => setDns(state.dns.mode)));
 $("btn-encrypt").addEventListener("click", () => run(() => setDns(state.dns.mode)));
 $("btn-peek").addEventListener("click", (e) => openSheet("peek", e.currentTarget));
+$("btn-news").addEventListener("click", (e) => openNews(e.currentTarget));
+$("btn-news-close").addEventListener("click", () => closeSheet("news"));
+$("btn-news-web").addEventListener("click", () => openUrl(`${SITE}/${lang}/baru`));
 $("btn-feedback").addEventListener("click", (e) => openFeedback(e.currentTarget));
 $("btn-peek-close").addEventListener("click", () => closeSheet("peek"));
 $("btn-fb-close").addEventListener("click", () => closeSheet("fb"));
@@ -1133,7 +1186,7 @@ $("btn-fb-peek").addEventListener("click", (e) => {
 });
 $("btn-fb-copy").addEventListener("click", copyDiagnostics);
 $("btn-fb-logs").addEventListener("click", () => backend.invoke("open_logs").catch((e) => toast(String(e))));
-for (const id of ["peek", "fb"]) $(id).addEventListener("click", (e) => { if (e.target.id === id) closeSheet(id); });
+for (const id of ["peek", "fb", "news"]) $(id).addEventListener("click", (e) => { if (e.target.id === id) closeSheet(id); });
 $("btn-warp-install").addEventListener("click", () => openUrl(WARP_URL));
 $("scan-form").addEventListener("submit", (e) => { e.preventDefault(); scan(); });
 $("btn-fix").addEventListener("click", fix);
@@ -1180,6 +1233,7 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "F5" || (e.ctrlKey && e.key.toLowerCase() === "r")) e.preventDefault();
   if (e.key === "Escape") {
     if (!$("help").hidden) closeHelp();
+    else if (!$("news").hidden) closeSheet("news");
     else if (!$("peek").hidden) closeSheet("peek");
     else if (!$("fb").hidden) closeSheet("fb");
     else if (!$("modal").hidden) closeModal();
@@ -1211,6 +1265,8 @@ matchMedia("(prefers-color-scheme: light)").addEventListener("change", (e) => {
   $("scan-label").textContent = t("scan.btn");
   try { info = await backend.invoke("app_info"); } catch {}
   $("footer-info").textContent = t("footer.by", { v: info.version, a: info.author });
+  renderNews();
+  setupNews();
   renderProviders();
   renderSaved();
   renderRecent();
@@ -1230,6 +1286,7 @@ matchMedia("(prefers-color-scheme: light)").addEventListener("change", (e) => {
   if (Q.has("bench")) { runBench(); await new Promise((r) => setTimeout(r, 600)); }
   if (Q.has("support")) openModal();
   if (Q.has("peek")) openSheet("peek", $("btn-peek"));
+  if (Q.has("news")) openNews();
   if (Q.has("fb")) openFeedback($("btn-feedback"), Q.has("crash"));
   if (Q.has("help")) document.querySelector(`.help-btn[data-help="${Q.get("help") || "dns"}"]`)?.click();
   if (Q.has("scene")) { $("target").value ||= "patch.contohserver.com"; scan(); }
