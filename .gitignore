@@ -1,0 +1,14 @@
+node_modules/
+src-tauri/target/
+src-tauri/gen/
+dist/
+*.log
+
+# Secrets: never commit (updater signing key lives in %USERPROFILE%\.tauri)
+*.key
+*.pem
+*.pfx
+*.p12
+*.sig
+.env
+.env.*

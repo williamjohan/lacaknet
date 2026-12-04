@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LacakNet</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="theme.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="g-accent" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#22d3ee" /><stop offset="1" stop-color="#8b5cf6" />
+      </linearGradient>
+      <symbol id="i-logo" viewBox="0 0 24 24"><circle cx="9.76" cy="9.76" r="7.77" /><path d="M15.61 15.61L22.05 22.05" /><path d="M3.98 10.19H6.94L8.6 6.58L10.91 13.75L12.43 9.1H15.54" /></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.6v5.6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V5.6z" /><path d="M9 12l2.2 2.2L15.5 10" /></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" /></symbol>
+      <symbol id="i-tunnel" viewBox="0 0 24 24"><path d="M4 18V11a8 8 0 0 1 16 0v7" /><path d="M8 18v-6a4 4 0 0 1 8 0v6" /><path d="M2 18h20" /></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></symbol>
+      <symbol id="i-min" viewBox="0 0 24 24"><path d="M6 12h12" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" /></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 13h6l-1 8 8-10h-6z" /></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" /></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" /><path d="M10 20.5a2 2 0 0 0 4 0" /></symbol>
+      <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6H21" /></symbol>
+      <symbol id="i-route" viewBox="0 0 24 24"><circle cx="5.5" cy="18.5" r="2" /><circle cx="18.5" cy="5.5" r="2" /><path d="M7.5 18.5h7a3.5 3.5 0 0 0 0-7h-5a3.5 3.5 0 0 1 0-7h7" /></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24"><circle cx="17.5" cy="5.5" r="2.5" /><circle cx="6.5" cy="12" r="2.5" /><circle cx="17.5" cy="18.5" r="2.5" /><path d="M8.7 10.8l6.6-4M8.7 13.2l6.6 4" /></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M4.6 4.6L6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4" /></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" /><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" /></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" /></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></symbol>
+    </defs>
+  </svg>
+
+  <div class="app" id="app">
+    <div class="grid-overlay"></div>
+
+    <header class="titlebar" data-tauri-drag-region>
+      <div class="brand" data-tauri-drag-region>
+        <div class="logo"><svg><use href="#i-logo" /></svg></div>
+        <div data-tauri-drag-region>
+          <div class="brand-name">LACAK<span>NET</span></div>
+          <div class="brand-sub" data-i18n="brand.sub">Network control center</div>
+        </div>
+      </div>
+      <div class="win-btns">
+        <button class="win-btn lang" id="btn-lang" data-i18n-title="lang.title" aria-label="Language"><span id="lang-code">ID</span></button>
+        <button class="win-btn" id="btn-theme" aria-label="Theme"><svg><use id="theme-icon" href="#i-sun" /></svg></button>
+        <button class="win-btn" id="btn-min" data-i18n-title="win.min"><svg><use href="#i-min" /></svg></button>
+        <button class="win-btn close" id="btn-close" data-i18n-title="win.close"><svg><use href="#i-close" /></svg></button>
+      </div>
+    </header>
+
+    <main class="scroll">
+      <div class="update" id="update" hidden>
+        <svg><use href="#i-bolt" /></svg>
+        <div class="grow"><b id="update-title"></b><small id="update-notes"></small></div>
+        <button class="primary sm" id="btn-update" data-i18n="update.btn">Perbarui</button>
+      </div>
+
+      <!-- hero status -->
+      <section class="hero">
+        <div class="orb" id="orb">
+          <div class="orb-ring"></div>
+          <div class="orb-core"><svg><use href="#i-logo" /></svg></div>
+        </div>
+        <div class="hero-text">
+          <div class="eyebrow-row"><div class="eyebrow" data-i18n="hero.status">STATUS</div><button class="help-btn" type="button" data-help="status" data-i18n-title="help.open" aria-haspopup="dialog">?</button></div>
+          <div class="hero-title" id="hero-title" data-i18n="hero.loading">Memuat…</div>
+          <div class="hero-sub" id="hero-sub">&nbsp;</div>
+          <div class="pills">
+            <span class="pill" id="pill-dns">DNS</span>
+            <span class="pill" id="pill-warp">WARP</span>
+            <span class="pill on" id="pill-vpn" hidden>VPN</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- DNS -->
+      <section class="card">
+        <div class="row">
+          <div class="tile cyan"><svg><use href="#i-globe" /></svg></div>
+          <div class="grow">
+            <div class="card-title">Secure DNS <span class="badge" id="admin-badge" data-i18n-title="dns.adminTitle"><svg><use href="#i-lock" /></svg><span data-i18n="dns.admin">admin</span></span><button class="help-btn" type="button" data-help="dns" data-i18n-title="help.open" aria-haspopup="dialog">?</button></div>
+            <div class="card-sub" id="dns-sub">&nbsp;</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="tgl-dns" aria-label="Secure DNS" /><span></span></label>
+        </div>
+        <div class="providers" id="providers"></div>
+        <div class="notice" id="dns-encrypt" hidden>
+          <span data-i18n="dns.encryptOff"></span>
+          <button class="link" id="btn-encrypt" data-i18n="dns.encryptApply">Aktifkan</button>
+        </div>
+        <div class="notice" id="dns-pending" hidden>
+          <span id="dns-pending-text"></span>
+          <button class="link" id="btn-pending" data-i18n="dns.pendingApply">Terapkan</button>
+        </div>
+        <div class="bench-row">
+          <span class="bench-note" id="bench-note" data-i18n="bench.idle">Cari DNS tercepat dari jaringanmu</span>
+          <button class="link" id="btn-bench"><svg><use href="#i-bolt" /></svg><span data-i18n="bench.btn">Tes kecepatan</span></button>
+        </div>
+      </section>
+
+      <!-- WARP -->
+      <section class="card">
+        <div class="row">
+          <div class="tile violet"><svg><use href="#i-tunnel" /></svg></div>
+          <div class="grow">
+            <div class="card-title">Cloudflare WARP <button class="help-btn" type="button" data-help="warp" data-i18n-title="help.open" aria-haspopup="dialog">?</button></div>
+            <div class="card-sub" id="warp-sub">&nbsp;</div>
+          </div>
+          <label class="switch" id="warp-switch"><input type="checkbox" id="tgl-warp" aria-label="WARP" /><span></span></label>
+          <button class="ghost" id="btn-warp-install" data-i18n="warp.install" hidden>Install</button>
+        </div>
+      </section>
+
+      <!-- Scanner -->
+      <section class="card">
+        <div class="eyebrow-row"><div class="eyebrow" data-i18n="scan.eyebrow">TARGET SCAN</div><button class="help-btn" type="button" data-help="scan" data-i18n-title="help.open" aria-haspopup="dialog">?</button></div>
+        <form class="scan" id="scan-form" autocomplete="off">
+          <input id="target" spellcheck="false" data-i18n-placeholder="scan.placeholder" aria-label="Target" />
+          <button class="primary" id="btn-scan" type="submit">
+            <svg><use href="#i-search" /></svg><span id="scan-label">SCAN</span>
+          </button>
+        </form>
+        <div class="chips" id="recent"></div>
+        <p class="hint" id="scan-hint" data-i18n-html="scan.hint"></p>
+
+        <div class="result" id="result" hidden>
+          <div class="result-head">
+            <span class="dot" id="res-dot"></span>
+            <div class="grow">
+              <div class="verdict" id="res-verdict"></div>
+              <div class="host" id="res-host"></div>
+            </div>
+          </div>
+          <div class="lanes">
+            <div class="lane">
+              <div class="lane-label" data-i18n="res.sys">DNS sekarang</div>
+              <div class="lane-ip" id="res-sys-ip"></div>
+              <div class="lane-state" id="res-sys-state"></div>
+            </div>
+            <div class="lane">
+              <div class="lane-label" data-i18n="res.clean">DNS bersih</div>
+              <div class="lane-ip" id="res-clean-ip"></div>
+              <div class="lane-state" id="res-clean-state"></div>
+            </div>
+          </div>
+          <p class="advice" id="res-advice"></p>
+          <p class="vpn-note" id="res-vpn" hidden></p>
+          <button class="primary wide" id="btn-fix" hidden><svg><use href="#i-bolt" /></svg><span id="fix-label"></span></button>
+          <div class="tools">
+            <button class="tool" id="btn-ping"><svg><use href="#i-pulse" /></svg><span id="ping-label">Ping</span></button>
+            <button class="tool" id="btn-trace"><svg><use href="#i-route" /></svg><span data-i18n="tool.trace">Cek rute</span></button>
+            <button class="help-btn" type="button" data-help="tools" data-i18n-title="help.open" aria-haspopup="dialog">?</button>
+          </div>
+          <div class="panel" id="ping-panel" hidden>
+            <svg class="spark" id="spark" viewBox="0 0 300 64" preserveAspectRatio="none"></svg>
+            <div class="stats" id="ping-stats"></div>
+            <div class="panel-note" id="ping-note"></div>
+          </div>
+          <div class="panel" id="trace-panel" hidden>
+            <div class="panel-note" id="trace-summary"></div>
+            <ol class="hops" id="hops"></ol>
+          </div>
+          <div class="row2">
+            <button class="ghost wide" id="btn-copy"><svg><use href="#i-copy" /></svg><span data-i18n="res.copy">Salin laporan</span></button>
+            <button class="ghost wide" id="btn-save"><svg><use href="#i-star" /></svg><span id="save-label"></span></button>
+          </div>
+          <form class="save-form" id="save-form" autocomplete="off" hidden>
+            <input id="save-name" maxlength="28" spellcheck="false" aria-label="Name" />
+            <button class="primary" type="submit" data-i18n="save.btn">SIMPAN</button>
+          </form>
+        </div>
+
+        <div class="saved" id="saved-box">
+          <div class="saved-head">
+            <div class="eyebrow-row"><div class="eyebrow" data-i18n="srv.eyebrow">SERVER SAYA</div><button class="help-btn" type="button" data-help="saved" data-i18n-title="help.open" aria-haspopup="dialog">?</button></div>
+            <div class="links" id="saved-links">
+              <button class="link" id="btn-share" type="button" data-i18n-title="srv.shareTitle"><svg><use href="#i-share" /></svg><span data-i18n="srv.share">Bagikan</span></button>
+              <button class="link" id="btn-check-all" type="button"><svg><use href="#i-bolt" /></svg><span id="check-all-label" data-i18n="srv.checkAll">Cek semua</span></button>
+            </div>
+          </div>
+          <p class="empty" id="saved-empty" data-i18n="srv.empty"></p>
+          <div class="saved-list" id="saved"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span id="footer-info">v1.1.0</span>
+      <span class="footer-links">
+        <button class="foot-link" id="btn-peek" hidden><svg><use href="#i-spark" /></svg><span data-i18n="peek.btn">Segera hadir</span></button>
+        <button class="foot-link" id="btn-feedback"><svg><use href="#i-chat" /></svg><span data-i18n="fb.btn">Masukan</span></button>
+      </span>
+      <button class="support" id="btn-support" hidden><svg><use href="#i-heart" /></svg><span data-i18n="support.btn">Dukung</span></button>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <div class="modal" id="modal" hidden>
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+        <div class="sheet-title" id="sheet-title" data-i18n="support.title">Dukung LacakNet</div>
+        <p class="sheet-text" id="support-text" data-i18n="support.text"></p>
+        <img class="qris" id="qris" alt="QRIS" hidden />
+        <div class="qris-cap" data-i18n="support.qris"></div>
+        <button class="primary wide" id="btn-saweria" hidden><svg><use href="#i-heart" /></svg><span>Saweria</span></button>
+        <button class="ghost wide" id="btn-modal-close" data-i18n="support.close">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="peek" hidden>
+    <div class="sheet help" role="dialog" aria-modal="true" aria-labelledby="peek-title">
+      <div class="sheet-title" id="peek-title" data-i18n="peek.title"></div>
+      <p class="sheet-text" data-i18n="peek.note"></p>
+      <div id="peek-items"></div>
+      <button class="primary wide" id="btn-peek-feedback"><svg><use href="#i-chat" /></svg><span data-i18n="fb.send"></span></button>
+      <button class="ghost wide" id="btn-peek-close" data-i18n="support.close">Tutup</button>
+    </div>
+  </div>
+
+  <div class="modal" id="fb" hidden>
+    <div class="sheet help" role="dialog" aria-modal="true" aria-labelledby="fb-title">
+      <div class="sheet-title" id="fb-title" data-i18n="fb.title"></div>
+      <p class="notice crash" id="fb-crashed" data-i18n="fb.crashed" hidden></p>
+      <form id="fb-form" novalidate>
+        <div class="fb-kinds" role="radiogroup" data-i18n-title="fb.kind">
+          <label><input type="radio" name="fb-kind" value="bug" checked /><span data-i18n="fb.kind.bug"></span></label>
+          <label><input type="radio" name="fb-kind" value="idea" /><span data-i18n="fb.kind.idea"></span></label>
+          <label><input type="radio" name="fb-kind" value="question" /><span data-i18n="fb.kind.question"></span></label>
+          <label><input type="radio" name="fb-kind" value="other" /><span data-i18n="fb.kind.other"></span></label>
+        </div>
+        <textarea id="fb-message" rows="4" maxlength="4000" data-i18n-placeholder="fb.messagePh" aria-label="Message"></textarea>
+        <input id="fb-contact" maxlength="200" spellcheck="false" data-i18n-placeholder="fb.contactPh" aria-label="Contact" />
+        <div class="fb-diag-row">
+          <label class="fb-check"><input type="checkbox" id="fb-diag" checked /><span data-i18n="fb.includeDiag"></span></label>
+          <button class="fb-peek" type="button" id="btn-fb-peek" aria-expanded="false" aria-controls="fb-diag-box" data-i18n="fb.preview"></button>
+        </div>
+        <div class="fb-diag-box" id="fb-diag-box" hidden>
+          <p class="fb-note" data-i18n="fb.text"></p>
+          <pre id="fb-diag-text"></pre>
+          <div class="fb-links">
+            <button class="link" type="button" id="btn-fb-copy" data-i18n="fb.copy"></button>
+            <button class="link" type="button" id="btn-fb-logs" data-i18n="fb.logs"></button>
+          </div>
+        </div>
+        <p class="fb-status" id="fb-status" role="status" hidden></p>
+        <button class="primary wide" id="btn-fb-send" type="submit"><svg><use href="#i-chat" /></svg><span data-i18n="fb.send"></span></button>
+      </form>
+      <button class="ghost wide" id="btn-fb-close" data-i18n="support.close">Tutup</button>
+    </div>
+  </div>
+
+  <div class="modal" id="help" hidden>
+    <div class="sheet help" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <div class="sheet-title" id="help-title"></div>
+      <div id="help-items"></div>
+      <p class="help-tip" id="help-tip"></p>
+      <button class="ghost wide" id="btn-help-close" data-i18n="support.close">Tutup</button>
+    </div>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="support.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

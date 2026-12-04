@@ -1,0 +1,15 @@
+{
+  "name": "lacaknet",
+  "license": "GPL-3.0-only",
+  "version": "1.2.0",
+  "private": true,
+  "author": "willjon",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "icon": "powershell -STA -ExecutionPolicy Bypass -File scripts/make-icon.ps1 && tauri icon assets/icon-source.png"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

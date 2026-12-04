@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#070a14;color:#e6edf7;font-family:"Segoe UI",sans-serif;padding:36px 44px;width:1500px}
+h1{font:600 26px Bahnschrift;margin:0 0 24px;letter-spacing:.02em}
+.row{display:grid;grid-template-columns:70px 260px 260px 280px 520px;gap:22px;align-items:center;padding:22px 0;border-top:1px solid rgba(255,255,255,.08)}
+.tag{font:700 44px Bahnschrift;color:#22d3ee}
+.cap{font:12px "Segoe UI";color:#7c8aa5;margin-top:8px;text-align:center}
+.light{background:#eef2f9;border-radius:22px;padding:20px;display:grid;place-items:center}
+.dark{background:linear-gradient(170deg,#0f1528,#070a14);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:20px;display:grid;place-items:center}
+.sizes{display:flex;gap:18px;align-items:end;justify-content:center}
+.bar{background:#1c2130;border-radius:10px;padding:8px 14px;display:flex;gap:14px;align-items:center}
+.tb{display:flex;align-items:center;gap:12px;background:linear-gradient(170deg,#0f1528,#070a14);border:1px solid rgba(34,211,238,.18);border-radius:18px;padding:16px 20px}
+.wm{font:600 22px/1.1 Bahnschrift;letter-spacing:.04em}.wm span{color:#22d3ee}
+.sub{font:11px Bahnschrift;color:#7c8aa5;letter-spacing:.03em}
+.big{font:600 56px/1 Bahnschrift;letter-spacing:.04em;margin-top:14px}.big span{color:#22d3ee}
+</style></head><body>
+<h1>LacakNet · draf logo</h1>
+<div id="rows"></div>
+<script>
+const d=[["A","a-lup-sinyal.svg","Kaca pembesar + garis ping"],["B","b-lup-jalur.svg","Kaca pembesar + jalur antar titik"],["C","c-target.svg","Bidikan / target"]];
+document.getElementById("rows").innerHTML=d.map(([t,f,n])=>`<div class="row">
+<div><div class="tag">${t}</div></div>
+<div><div class="dark"><img src="${f}" width="200"></div><div class="cap">${n}</div></div>
+<div><div class="light"><img src="${f}" width="200"></div><div class="cap">latar terang</div></div>
+<div><div class="dark sizes"><img src="${f}" width="64"><img src="${f}" width="32"><img src="${f}" width="24"><img src="${f}" width="16"></div>
+<div class="bar" style="margin-top:10px;justify-content:center"><img src="${f}" width="16"><span style="font:12px Segoe UI;color:#cbd5e1">tray 16px</span></div></div>
+<div><div class="tb"><img src="${f}" width="38"><div><div class="wm">LACAK<span>NET</span></div><div class="sub">Pusat kendali jaringan</div></div></div>
+<div class="big">LACAK<span>NET</span></div></div></div>`).join("");
+</script></body></html>
