@@ -86,21 +86,21 @@ Aturan bahasa tetap berlaku: jangan menyebut "tembus blokir". Bingkainya *cari t
 - [ ] Setelah LacakNet v1.2.0 terpasang dan pengecekan update-nya terverifikasi: hapus repo lama `net-toggle` dan `net-toggle-releases`
       (owner, di GitHub). Menghapus repo tidak bisa dibatalkan, jadi lakukan paling akhir
 
-### Fase 4 · Website (repo `nettoggle-web`, 16 file / 85 baris)
-- [ ] Rename repo GitHub: `gh repo rename lacaknet-web -R williamjohan/nettoggle-web`, lalu `git remote set-url origin` di folder lokal
-- [ ] Vercel (owner, di GUI):
+### Fase 4 · Website (2026-12-04: dikerjakan di branch `rebrand`, preview Vercel; merge ke `main` SETELAH v1.2.0 dipublikasikan, supaya tombol Download tidak kosong) (repo `nettoggle-web`, 16 file / 85 baris)
+- [x] Rename repo GitHub: `gh repo rename lacaknet-web -R williamjohan/nettoggle-web`, lalu `git remote set-url origin` di folder lokal
+- [~] Vercel (owner, di GUI):
       - Settings → General: ganti nama proyek → `lacaknet-web`
       - Settings → Domains: tambahkan `lacaknet.vercel.app`. Mengganti nama proyek **tidak** otomatis mengganti domain lama; hapus `nettoggle-web.vercel.app` setelah domain baru jalan
       - Settings → Git: cek sudah menunjuk `lacaknet-web` (seharusnya otomatis setelah rename)
       - Env vars (`FEEDBACK_*`, dll.) tetap; cek `NEXT_PUBLIC_SITE_URL` kalau pernah di-set
-- [ ] `src/app/[lang]/dictionaries/id.ts` dan `en.ts` (63 string): baca ulang copy-nya sekalian, jangan hanya ganti kata
-- [ ] `src/lib/site.ts` (`RELEASES_REPO`), `src/lib/release.ts` (User-Agent), `src/app/download/route.ts` (nama file installer)
-- [ ] `src/app/[lang]/layout.tsx` (metadata), `page.tsx`, `feedback/page.tsx`, `s/[code]/page.tsx` (awalan `LN1.`), `opengraph-image.tsx`
-- [ ] `src/app/api/feedback/route.ts`: daftar origin yang diizinkan (domain baru + origin aplikasi Tauri), komentar
-- [ ] `src/app/icon.png`, `public/icon.png` dari logo baru; `public/screens/` diambil ulang dari aplikasi yang sudah di-rebrand (setelah Fase 2)
-- [ ] `public/feed.json`, `next.config.ts` (komentar), `globals.css` (komentar), `README.md`, `package.json`
+- [x] `src/app/[lang]/dictionaries/id.ts` dan `en.ts` (63 string): baca ulang copy-nya sekalian, jangan hanya ganti kata
+- [x] `src/lib/site.ts` (`RELEASES_REPO`), `src/lib/release.ts` (User-Agent), `src/app/download/route.ts` (nama file installer)
+- [x] `src/app/[lang]/layout.tsx` (metadata), `page.tsx`, `feedback/page.tsx`, `s/[code]/page.tsx` (awalan `LN1.`), `opengraph-image.tsx`
+- [x] `src/app/api/feedback/route.ts`: daftar origin yang diizinkan (domain baru + origin aplikasi Tauri), komentar
+- [x] `src/app/icon.png`, `public/icon.png` dari logo baru; `public/screens/` diambil ulang dari aplikasi yang sudah di-rebrand (setelah Fase 2)
+- [x] `public/feed.json`, `next.config.ts` (komentar), `globals.css` (komentar), `README.md`, `package.json`
 - [ ] Google Apps Script / Google Sheet masukan: ganti nama sheet/proyek kalau ada label "NetToggle" (owner, di Google)
-- [ ] Deploy lalu cek: halaman id/en, `/download`, `/feedback`, halaman berbagi `/s/...`, gambar OG, form masukan dari aplikasi
+- [~] Deploy lalu cek: halaman id/en, `/download`, `/feedback`, halaman berbagi `/s/...`, gambar OG, form masukan dari aplikasi
 
 ### Fase 5 · Video (repo `nettoggle-video` → `lacaknet-video`, 9 file / 19 baris)
 - [ ] `src/app.css`: salin ulang dari `ui/style.css` yang baru

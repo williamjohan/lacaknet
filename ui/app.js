@@ -106,7 +106,7 @@ function createMock() {
     async invoke(cmd, args) {
       await wait(cmd === "diagnose" ? 900 : 200);
       switch (cmd) {
-        case "app_info": return { version: "1.1.0", author: "willjon", providers };
+        case "app_info": return { version: "1.2.0", author: "willjon", providers };
         case "get_state": return structuredClone(st);
         case "set_dns": st.dns.mode = args.mode; st.dns.pending = []; st.dns.encrypted = args.mode !== "auto"; return structuredClone(st);
         case "diagnostics": return "LacakNet 1.0.0\nWindows build 26100\n\n--- recent errors ---\n(none)\n";
@@ -138,7 +138,7 @@ function createMock() {
 }
 
 // ---------- state ----------
-let info = { version: "1.1.0", author: "willjon", providers: [] };
+let info = { version: "1.2.0", author: "willjon", providers: [] };
 let state = null;
 let lastResult = null;
 let exit = null; // { ip, country, warp }: where sites see us, checked while WARP/VPN is on
