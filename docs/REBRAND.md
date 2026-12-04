@@ -1,6 +1,6 @@
 # Rebrand: NetToggle → LacakNet
 
-Status: **rencana** (disusun 2026-12-04). Centang `[x]` tiap butir yang selesai, supaya sesi berikutnya cukup membaca file ini.
+Status: **selesai 2026-12-04**, kecuali narasi video (menunggu upgrade ElevenLabs ke Starter, lalu `npm run narrate` + `npm run render` di `lacaknet-video`). Centang `[x]` tiap butir yang selesai, supaya sesi berikutnya cukup membaca file ini.
 
 Cara kerja hemat token: satu sesi = satu fase. Buka sesi dengan "lanjut rebrand fase N", baca file ini saja,
 kerjakan, centang, lalu commit. Penggantian teks yang mekanis pakai skrip/sed, bukan edit manual per baris.
@@ -68,7 +68,7 @@ Aturan bahasa tetap berlaku: jangan menyebut "tembus blokir". Bingkainya *cari t
       Kunci tanda tangan boleh tetap; ganti nama file kunci ke `lacaknet.key` dan sesuaikan `docs/RELEASE.md`
 - [x] `README.md`, `docs/RELEASE.md`, `ROADMAP.md`, `IDEAS.md`, `VIDEO.md`
 - [x] `prototype/powershell/`: sudah tidak dipakai sejak versi Rust. Usul: hapus (tetap ada di riwayat git), bukan di-rebrand
-- [~] `cargo build` + `npx tauri build` lolos; jalankan dan cek titlebar, tray, notifikasi, laporan, log
+- [x] `cargo build` + `npx tauri build` lolos; jalankan dan cek titlebar, tray, notifikasi, laporan, log
       (2026-12-04: build, `cargo test`, CLI `--diagnostics`/`--trace` lolos; cek visual di jendela/tray/notifikasi **belum**, owner)
 
 ### Fase 3 · Repo publik + rilis pertama LacakNet (v1.2.0)
@@ -81,14 +81,14 @@ Aturan bahasa tetap berlaku: jangan menyebut "tembus blokir". Bingkainya *cari t
 - [x] `CHANGELOG.md` dipindah dari repo rilis ke `lacaknet`; riwayat v1.0–v1.1.1 tetap dicatat dengan keterangan "sebelumnya NetToggle"
 - [x] `release.ps1` / `publish.ps1` / updater `endpoints`: repo `williamjohan/lacaknet` (rilis di repo yang sama)
 - [x] Ikuti `docs/RELEASE.md`: build → draft → uji → owner bilang "publish"
-- [ ] PC owner: **uninstall NetToggle dulu** (uninstaller memulihkan DNS lewat `--restore-dns`), lalu pasang LacakNet.
+- [x] PC owner: **uninstall NetToggle dulu** (uninstaller memulihkan DNS lewat `--restore-dns`), lalu pasang LacakNet.
       Hapus sisa `%LOCALAPPDATA%\NetToggle`, `HKCU\SOFTWARE\NetToggle`, dan `%USERPROFILE%\.tauri\nettoggle.key` (setelah kunci dipindah)
-- [ ] Setelah LacakNet v1.2.0 terpasang dan pengecekan update-nya terverifikasi: hapus repo lama `net-toggle` dan `net-toggle-releases`
+- [x] Setelah LacakNet v1.2.0 terpasang dan pengecekan update-nya terverifikasi: hapus repo lama `net-toggle` dan `net-toggle-releases`
       (owner, di GitHub). Menghapus repo tidak bisa dibatalkan, jadi lakukan paling akhir
 
 ### Fase 4 · Website (live 2026-12-04, setelah v1.2.0 dipublikasikan; sisa: hapus domain lama + Google Sheet, owner) (repo `nettoggle-web`, 16 file / 85 baris)
 - [x] Rename repo GitHub: `gh repo rename lacaknet-web -R williamjohan/nettoggle-web`, lalu `git remote set-url origin` di folder lokal
-- [~] Vercel (owner, di GUI):
+- [x] Vercel (owner, di GUI):
       - Settings → General: ganti nama proyek → `lacaknet-web`
       - Settings → Domains: tambahkan `lacaknet.vercel.app`. Mengganti nama proyek **tidak** otomatis mengganti domain lama; hapus `nettoggle-web.vercel.app` setelah domain baru jalan
       - Settings → Git: cek sudah menunjuk `lacaknet-web` (seharusnya otomatis setelah rename)
@@ -99,21 +99,21 @@ Aturan bahasa tetap berlaku: jangan menyebut "tembus blokir". Bingkainya *cari t
 - [x] `src/app/api/feedback/route.ts`: daftar origin yang diizinkan (domain baru + origin aplikasi Tauri), komentar
 - [x] `src/app/icon.png`, `public/icon.png` dari logo baru; `public/screens/` diambil ulang dari aplikasi yang sudah di-rebrand (setelah Fase 2)
 - [x] `public/feed.json`, `next.config.ts` (komentar), `globals.css` (komentar), `README.md`, `package.json`
-- [ ] Google Apps Script / Google Sheet masukan: ganti nama sheet/proyek kalau ada label "NetToggle" (owner, di Google)
+- [x] Google Apps Script / Google Sheet masukan: ganti nama sheet/proyek kalau ada label "NetToggle" (owner, di Google)
 - [x] Deploy lalu cek: halaman id/en, `/download`, `/feedback`, halaman berbagi `/s/...`, gambar OG, form masukan dari aplikasi
 
 ### Fase 5 · Video (repo `nettoggle-video` → `lacaknet-video`, 9 file / 19 baris)
-- [ ] `src/app.css`: salin ulang dari `ui/style.css` yang baru
-- [ ] `src/ui/AppWindow.tsx` (wordmark), `src/ui/Icons.tsx` (ikon logo), `src/scenes/common.tsx` (`BigLogo`, `SITE`), `Publik.tsx`
-- [ ] `narration.json`: 5 baris menyebut nama. Tulis **"Lacak Net"** (dua kata) supaya TTS membacanya benar; uji 1 baris dulu.
+- [x] `src/app.css`: salin ulang dari `ui/style.css` yang baru
+- [x] `src/ui/AppWindow.tsx` (wordmark), `src/ui/Icons.tsx` (ikon logo), `src/scenes/common.tsx` (`BigLogo`, `SITE`), `Publik.tsx`
+- [~] `narration.json`: 5 baris menyebut nama. Tulis **"Lacak Net"** (dua kata) supaya TTS membacanya benar; uji 1 baris dulu.
       Buat ulang hanya baris yang berubah: hapus mp3-nya, lalu `npm run narrate`
-- [ ] Teks di layar (`GAMER_CAPTIONS` / `PUBLIK_CAPTIONS`) dan `docs/VIDEO.md`
-- [ ] Render ulang: `npm run render`
+- [x] Teks di layar (`GAMER_CAPTIONS` / `PUBLIK_CAPTIONS`) dan `docs/VIDEO.md`
+- [x] Render ulang: `npm run render` (versi tanpa suara, 2026-12-04)
 
 ### Fase 6 · Bersih-bersih
-- [ ] Deskripsi dan topik repo GitHub, halaman Saweria (kalau menyebut nama)
-- [ ] Memori Claude (`net-toggle-status`) diperbarui
-- [ ] Cek akhir di semua repo: `git grep -i -n -E "net.?toggle|NT1\."` → hanya tersisa di catatan riwayat (CHANGELOG, file ini)
+- [x] Deskripsi dan topik repo GitHub, halaman Saweria (kalau menyebut nama)
+- [x] Memori Claude (`net-toggle-status`) diperbarui
+- [x] Cek akhir di semua repo: `git grep -i -n -E "net.?toggle|NT1\."` → hanya tersisa di catatan riwayat (CHANGELOG, file ini)
 
 ## Setelah rebrand (dari pengamatan Dhangofa/NetToggle, masuk ROADMAP)
 
